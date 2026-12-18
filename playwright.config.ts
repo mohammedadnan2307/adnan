@@ -4,7 +4,8 @@ import { join } from 'node:path';
 
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = 4321;
+// A test-only port: `astro dev` defaults to 4321, so the two never collide.
+const PORT = 4322;
 const BASE_URL = `http://127.0.0.1:${String(PORT)}`;
 
 // macOS 27 workaround (microsoft/playwright#42768): Playwright's Firefox looks up
@@ -24,6 +25,8 @@ function firefoxLaunchOptions(): { env?: Record<string, string> } {
 
 // Browser tests run against the built site in dist/, served by `astro preview`.
 // Run `npm run build` first; CI builds in its own step.
+// `--ignore-lock` keeps the server in the foreground: under an AI agent, Astro 7's
+// preview would otherwise detach into the background and exit at once.
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
@@ -35,9 +38,9 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   webServer: {
-    command: `npm run preview -- --host 127.0.0.1 --port ${String(PORT)}`,
+    command: `npm run preview -- --host 127.0.0.1 --port ${String(PORT)} --ignore-lock`,
     url: `${BASE_URL}/`,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
   },
   // The five browser profiles from spec Section 8.
   projects: [

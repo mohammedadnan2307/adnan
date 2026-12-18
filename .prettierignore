@@ -1,0 +1,12 @@
+# Today's pages, served unchanged until each is rebuilt
+public/
+# Generated
+dist/
+.astro/
+package-lock.json
+test-results/
+playwright-report/
+# The spec and plans keep their own formatting
+docs/
+# Local tooling scratch (never committed)
+.superpowers/

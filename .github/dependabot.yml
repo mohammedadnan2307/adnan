@@ -1,0 +1,25 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Wait 5 days before proposing a new version: malicious releases are usually caught within days (spec 7.3).
+    cooldown:
+      default-days: 5
+    groups:
+      npm-dev:
+        dependency-type: development
+        patterns: ['*']
+      npm-runtime:
+        dependency-type: production
+        patterns: ['*']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 5
+    groups:
+      actions:
+        patterns: ['*']

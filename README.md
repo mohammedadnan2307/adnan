@@ -12,3 +12,19 @@ Currently, the site hosts a few standalone web applications and personal pages:
 ### Why I built this
 
 I enjoy working on projects and developing tools in the hope that they will translate back to the real world and have a direct, positive impact on people's lives. This portfolio is a living breathing document of that journey.
+
+## Develop
+
+You need Node 26: `.nvmrc` names the exact version, so with nvm run `nvm use`.
+
+| Command          | Does                                                                      |
+| ---------------- | ------------------------------------------------------------------------- |
+| `npm ci`         | Installs exactly what `package-lock.json` lists                           |
+| `npm run dev`    | Starts a local server at http://localhost:4321                            |
+| `npm run build`  | Builds the site into `dist/`                                              |
+| `npm run check`  | Runs everything CI runs: lint, types, unit tests, build and browser tests |
+| `npm run format` | Formats every file with Prettier                                          |
+
+The browser tests need their browsers once: `npx playwright install chromium firefox webkit`.
+
+Every pull request gets these checks and a preview link. Merging into `main` deploys the live site.

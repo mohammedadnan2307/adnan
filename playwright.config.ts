@@ -42,7 +42,10 @@ export default defineConfig({
   // The five browser profiles from spec Section 8.
   projects: [
     { name: 'desktop-chrome', use: { ...devices['Desktop Chrome'] } },
-    { name: 'desktop-firefox', use: { ...devices['Desktop Firefox'], launchOptions: firefoxLaunchOptions() } },
+    {
+      name: 'desktop-firefox',
+      use: { ...devices['Desktop Firefox'], launchOptions: firefoxLaunchOptions() },
+    },
     { name: 'desktop-safari', use: { ...devices['Desktop Safari'] } },
     { name: 'pixel-7', use: { ...devices['Pixel 7'] } },
     { name: 'iphone-15', use: { ...devices['iPhone 15'] } },

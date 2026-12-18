@@ -17,13 +17,17 @@ I enjoy working on projects and developing tools in the hope that they will tran
 
 You need Node 26: `.nvmrc` names the exact version, so with nvm run `nvm use`.
 
-| Command          | Does                                                                      |
-| ---------------- | ------------------------------------------------------------------------- |
-| `npm ci`         | Installs exactly what `package-lock.json` lists                           |
-| `npm run dev`    | Starts a local server at http://localhost:4321                            |
-| `npm run build`  | Builds the site into `dist/`                                              |
-| `npm run check`  | Runs everything CI runs: lint, types, unit tests, build and browser tests |
-| `npm run format` | Formats every file with Prettier                                          |
+| Command                   | Does                                                                                 |
+| ------------------------- | ------------------------------------------------------------------------------------ |
+| `npm ci`                  | Installs exactly what `package-lock.json` lists                                      |
+| `npm run dev`             | Starts the development server at http://localhost:4321 for the pages in `src/pages/` |
+| `npm run build`           | Builds the site into `dist/`                                                         |
+| `npm run preview`         | Serves the built site from `dist/` (run `npm run build` first)                       |
+| `npm test`                | Runs the unit tests                                                                  |
+| `npm run test:e2e`        | Runs the browser tests against the built site (run `npm run build` first)            |
+| `npm run baseline:legacy` | One-off screenshots of the live site into `tests/baseline/legacy/`                   |
+| `npm run check`           | Runs everything CI runs: lint, types, unit tests, build and browser tests            |
+| `npm run format`          | Formats every file with Prettier                                                     |
 
 The browser tests need their browsers once: `npx playwright install chromium firefox webkit`.
 

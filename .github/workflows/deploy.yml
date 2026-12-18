@@ -20,6 +20,7 @@ env:
 jobs:
   deploy:
     name: Deploy live
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

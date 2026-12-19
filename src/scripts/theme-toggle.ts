@@ -48,17 +48,22 @@ export function initThemeToggle(): void {
 
     root.classList.add('theme-switching');
     const transition = document.startViewTransition(apply);
-    void transition.ready.then(() => {
-      root.animate(
-        {
-          clipPath: [
-            `circle(0px at ${String(x)}px ${String(y)}px)`,
-            `circle(${String(radius)}px at ${String(x)}px ${String(y)}px)`,
-          ],
-        },
-        { duration: 450, easing: 'ease-out', pseudoElement: '::view-transition-new(root)' },
-      );
-    });
+    void transition.ready.then(
+      () => {
+        root.animate(
+          {
+            clipPath: [
+              `circle(0px at ${String(x)}px ${String(y)}px)`,
+              `circle(${String(radius)}px at ${String(x)}px ${String(y)}px)`,
+            ],
+          },
+          { duration: 450, easing: 'ease-out', pseudoElement: '::view-transition-new(root)' },
+        );
+      },
+      () => {
+        // A newer transition replaced this one before it started, so there is nothing to animate.
+      },
+    );
     void transition.finished.finally(() => {
       root.classList.remove('theme-switching');
     });

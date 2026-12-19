@@ -67,6 +67,26 @@ test.describe('desktop navigation', () => {
     await link.focus();
     await expect(link).toHaveCSS('outline-color', 'rgb(147, 180, 255)');
   });
+
+  test('the Work button and its menu links are at least 44px in both directions', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 820, height: 1180 });
+    await page.goto(PAGE);
+    const button = page.getByRole('button', { name: 'Work' });
+    await button.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#work-menu')).toBeVisible();
+    for (const target of [button, ...(await page.locator('#work-menu a').all())]) {
+      const box = await target.boundingBox();
+      expect(box).not.toBeNull();
+      if (box) {
+        // A hair under 44, because Firefox reports a 44px box as 43.99999px.
+        expect(box.width).toBeGreaterThanOrEqual(43.99);
+        expect(box.height).toBeGreaterThanOrEqual(43.99);
+      }
+    }
+  });
 });
 
 test.describe('phone menu', () => {

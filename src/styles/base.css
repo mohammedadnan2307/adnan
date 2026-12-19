@@ -7,6 +7,11 @@
 }
 
 html {
+  /* Keeps focused and scrolled-to elements clear of the sticky header (Nav.astro):
+     its 44px controls, its padding and the notch inset, plus a small gap. */
+  scroll-padding-block-start: calc(
+    var(--touch-target) + 2 * var(--space-4) + env(safe-area-inset-top) + var(--space-2)
+  );
   text-size-adjust: 100%;
 }
 

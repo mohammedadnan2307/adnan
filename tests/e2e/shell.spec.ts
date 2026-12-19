@@ -55,3 +55,42 @@ for (const scheme of ['light', 'dark'] as const) {
     expect(results.violations).toEqual([]);
   });
 }
+
+test('a control focused while partly under the sticky header scrolls fully into view', async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName === 'webkit', 'Safari does not move focus to buttons with Tab by default');
+  await page.goto('/');
+  const header = page.locator('.site-header');
+  const pause = page.getByRole('button', { name: 'Pause animation' });
+  await page.locator('.tile').first().focus();
+
+  // Scroll so the top half of the pause button sits under the sticky header.
+  const headerHeight = (await header.boundingBox())?.height ?? 0;
+  const pauseHeight = (await pause.boundingBox())?.height ?? 0;
+  const pauseTop = await pause.evaluate(
+    (element) => element.getBoundingClientRect().top + window.scrollY,
+  );
+  await page.evaluate(
+    (top) => {
+      window.scrollTo({ top, behavior: 'instant' });
+    },
+    pauseTop - headerHeight + pauseHeight / 2,
+  );
+
+  await page.keyboard.press('Shift+Tab');
+  await expect(pause).toBeFocused();
+  await expect
+    .poll(async () => (await pause.boundingBox())?.y ?? -1)
+    .toBeGreaterThanOrEqual(headerHeight);
+});
+
+test('switching the theme twice quickly logs no errors', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/no-such-page/');
+  await page.getByRole('button', { name: /Switch to (light|dark) theme/ }).dblclick();
+  await page.waitForFunction(() => !document.documentElement.classList.contains('theme-switching'));
+  expect(errors).toEqual([]);
+});

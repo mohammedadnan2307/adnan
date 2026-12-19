@@ -42,7 +42,8 @@ export default defineConfig({
       options: { package: '@fontsource-variable/montserrat' },
     },
   ],
-  // Lightning CSS minifies the CSS. These targets support light-dark(), nesting and
-  // @starting-style natively, so it leaves the modern CSS untouched.
-  vite: { build: { cssTarget: ['chrome123', 'edge123', 'firefox120', 'safari17.5'] } },
+  // Lightning CSS minifies the CSS and adds the prefixes these targets need, such as
+  // -webkit-text-size-adjust for iOS. light-dark() and nesting work natively in all of them;
+  // @starting-style needs Firefox 129, so older Firefox skips the entry animations.
+  vite: { build: { cssTarget: ['chrome123', 'edge123', 'firefox120', 'safari17.5', 'ios17.5'] } },
 });

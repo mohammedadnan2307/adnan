@@ -24,4 +24,8 @@ describe('projects', () => {
     const legacy = existsSync(join(root, 'public', project.slug, 'index.html'));
     expect(rebuilt || legacy).toBe(true);
   });
+
+  it.each(projects)('$slug has its tile image in src/assets/projects/', (project) => {
+    expect(existsSync(join(root, 'src', 'assets', 'projects', project.imageFile))).toBe(true);
+  });
 });

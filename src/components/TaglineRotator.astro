@@ -1,0 +1,107 @@
+---
+interface Props {
+  /** Exactly three lines: the CSS cycle shows each for 2.5 s. */
+  lines: readonly [string, string, string];
+}
+
+const { lines } = Astro.props;
+---
+
+<div class="tagline" data-tagline>
+  {/* Screen readers hear only the first line, as reduced-motion visitors see it. */}
+  <p class="tagline-lines">
+    {lines.map((line, index): unknown => (
+      <span class="tagline-line" aria-hidden={index > 0 ? 'true' : undefined}>
+        {line}
+      </span>
+    ))}
+  </p>
+  <button type="button" class="tagline-pause" data-tagline-pause hidden>
+    Pause animation
+  </button>
+</div>
+
+<script>
+  import { initTaglines } from '../scripts/tagline';
+
+  initTaglines();
+</script>
+
+<style>
+  .tagline {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: center;
+  }
+
+  .tagline-lines {
+    display: grid;
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--text-xl);
+  }
+
+  .tagline-line {
+    grid-area: 1 / 1;
+  }
+
+  .tagline-pause {
+    min-height: var(--touch-target);
+    padding: 0 var(--space-3);
+    border: 0;
+    background: none;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tagline-line {
+      opacity: 0;
+      animation: tagline-cycle 7.5s infinite;
+    }
+
+    .tagline-line:nth-child(2) {
+      animation-delay: 2.5s;
+    }
+
+    .tagline-line:nth-child(3) {
+      animation-delay: 5s;
+    }
+
+    .tagline[data-paused] .tagline-line {
+      animation-play-state: paused;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tagline-line:not(:first-child) {
+      visibility: hidden;
+    }
+
+    .tagline-pause {
+      display: none;
+    }
+  }
+
+  @keyframes tagline-cycle {
+    0% {
+      opacity: 0;
+      translate: 0 0.5em;
+    }
+
+    4%,
+    29% {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    33.33%,
+    100% {
+      opacity: 0;
+      translate: 0 -0.5em;
+    }
+  }
+</style>

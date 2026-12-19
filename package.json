@@ -15,7 +15,7 @@
     "baseline:legacy": "playwright test -c playwright.baseline.config.ts",
     "lint": "eslint . && stylelint \"src/**/*.{css,astro}\" && prettier --check .",
     "format": "prettier --write .",
-    "validate:html": "html-validate dist/404.html",
+    "validate:html": "html-validate dist/index.html dist/404.html",
     "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run validate:html && npm run test:e2e"
   },
   "dependencies": {

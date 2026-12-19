@@ -47,6 +47,9 @@
   --text-tile: clamp(2.25rem, 1.75rem + 1.5vw, 2.8125rem);
   --text-display: clamp(2.75rem, 1.5rem + 5vw, 4.5rem);
 
+  /* The Home heading keeps today's 72px at every width, so it wraps onto two lines on phones. */
+  --text-hero: 4.5rem;
+
   /* Space */
   --space-1: 0.25rem;
   --space-2: 0.5rem;

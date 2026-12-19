@@ -3,7 +3,6 @@ import { expect, test } from '@playwright/test';
 // Phase 1 serves today's pages unchanged from public/. Later phases replace them
 // one by one with rebuilt pages, and those pages' tests replace these checks.
 const PAGES = [
-  { path: '/', title: 'Adnan' },
   { path: '/about/', title: 'About | Adnan' },
   { path: '/polynomial-solver/', title: 'Polynomial Equation Solver | Adnan' },
   { path: '/encrypt-decrypt/', title: 'Encryption-Decryption | Adnan' },

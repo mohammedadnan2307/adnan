@@ -1,0 +1,47 @@
+---
+import TaglineRotator from '../components/TaglineRotator.astro';
+import Tile from '../components/Tile.astro';
+import { projects } from '../data/projects';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// The same three lines as today's site (spec Section 4.3).
+const taglines = [
+  'A Software developer and Engineer',
+  'Passionate about Technology and Innovation',
+  'Checkout my Projects right here',
+] as const;
+---
+
+<BaseLayout title="Adnan" description="Hi, I'm Adnan. Check out my projects right here.">
+  <section class="intro" aria-labelledby="intro-title">
+    <h1 id="intro-title">Hi, I'm Adnan</h1>
+    <TaglineRotator lines={taglines} />
+  </section>
+  <section class="work-tiles" aria-label="Projects">
+    {projects.map((project, index): unknown => (
+      <Tile project={project} priority={index === 0} />
+    ))}
+  </section>
+</BaseLayout>
+
+<style>
+  .intro {
+    margin: clamp(var(--space-7), 10vw, 10rem) auto var(--space-5);
+    text-align: center;
+  }
+
+  h1 {
+    margin: 0 0 var(--space-4);
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: var(--text-hero);
+    font-weight: 600;
+  }
+
+  .work-tiles {
+    display: grid;
+    gap: clamp(var(--space-8), 8vw, var(--space-9));
+    max-width: min(90%, 72rem);
+    margin: clamp(var(--space-8), 8vw, 7.5rem) auto 0;
+  }
+</style>

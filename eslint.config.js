@@ -22,7 +22,14 @@ export default defineConfig([
   },
   astro.configs.recommended,
   {
-    files: ['**/*.js'],
+    files: ['**/*.js', '**/*.mjs'],
     extends: [tseslint.configs.disableTypeChecked],
+  },
+  // astro-eslint-parser doesn't support projectService, and no-deprecated misreads
+  // template variables named like deprecated browser globals (for example `name`).
+  {
+    files: ['**/*.astro'],
+    languageOptions: { parserOptions: { projectService: false, project: true } },
+    rules: { '@typescript-eslint/no-deprecated': 'off' },
   },
 ]);

@@ -1,17 +1,42 @@
 ---
 import Logo from '../assets/logo.svg';
+import Icon from './Icon.astro';
+import MobileMenu from './MobileMenu.astro';
 import ThemeToggle from './ThemeToggle.astro';
+import WorkMenu from './WorkMenu.astro';
 
-const isHome = Astro.url.pathname === '/';
+const path = Astro.url.pathname;
+const current = (href: string): 'page' | undefined => (path === href ? 'page' : undefined);
 ---
 
 <header class="site-header">
   <nav class="site-nav" aria-label="Main">
-    <div class="nav-start"></div>
-    <a class="nav-logo" href="/" aria-label="Home" aria-current={isHome ? 'page' : undefined}>
+    <div class="nav-start">
+      <MobileMenu />
+      <ul class="nav-links">
+        <li>
+          <a href="/about/" aria-current={current('/about/')}>
+            About
+          </a>
+        </li>
+        <li>
+          <WorkMenu />
+        </li>
+        <li>
+          <a href="mailto:mohammedadnan2307@gmail.com">Contact</a>
+        </li>
+      </ul>
+    </div>
+    <a class="nav-logo" href="/" aria-label="Home" aria-current={current('/')}>
       <Logo aria-hidden="true" />
     </a>
     <div class="nav-end">
+      <a class="social-link" href="https://x.com/MohammedAdnanY3" aria-label="Adnan on X">
+        <Icon name="x-twitter" />
+      </a>
+      <a class="social-link" href="https://linkedin.com/in/adnan23" aria-label="Adnan on LinkedIn">
+        <Icon name="linkedin" />
+      </a>
       <ThemeToggle />
     </div>
   </nav>
@@ -41,6 +66,24 @@ const isHome = Astro.url.pathname === '/';
     justify-self: start;
   }
 
+  .nav-links {
+    display: flex;
+    gap: var(--space-6);
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    font-size: var(--text-lg);
+    list-style: none;
+  }
+
+  .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
   .nav-logo {
     display: inline-grid;
     place-items: center;
@@ -59,5 +102,39 @@ const isHome = Astro.url.pathname === '/';
     gap: var(--space-2);
     align-items: center;
     justify-self: end;
+  }
+
+  .social-link {
+    display: inline-grid;
+    place-items: center;
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+    color: var(--color-text);
+    font-size: var(--text-xl);
+  }
+
+  @media (hover: hover) {
+    .nav-links a:hover {
+      color: var(--color-link-hover);
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+
+    .social-link:hover {
+      color: var(--color-link-hover);
+    }
+  }
+
+  @media (width < 640px) {
+    .nav-links {
+      display: none;
+    }
+  }
+
+  @media (640px <= width < 1024px) {
+    .nav-links {
+      gap: var(--space-4);
+      font-size: var(--text-base);
+    }
   }
 </style>

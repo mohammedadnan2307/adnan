@@ -59,6 +59,7 @@ const PAIRS: readonly (readonly [foreground: string, background: string, minimum
   ['color-menu-text', 'color-menu-bg', 4.5],
   ['color-menu-hover', 'color-menu-bg', 4.5],
   ['color-focus', 'color-bg', 3],
+  ['color-focus-on-dark', 'color-menu-bg', 3],
   ['tile-text', 'tile-polynomial-base', 4.5],
   ['tile-text', 'tile-polynomial-glow', 4.5],
   ['tile-text', 'tile-encrypt-base', 4.5],

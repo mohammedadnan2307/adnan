@@ -1,0 +1,110 @@
+---
+import { projects } from '../data/projects';
+
+const path = Astro.url.pathname;
+---
+
+<button type="button" class="work-button" popovertarget="work-menu" data-work-button>
+  Work
+</button>
+<div id="work-menu" class="work-list" popover>
+  <ul>
+    {projects.map((project): unknown => (
+      <li>
+        <a href={project.href} aria-current={path === project.href ? 'page' : undefined}>
+          {project.title}
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  import { initWorkMenu } from '../scripts/work-menu';
+
+  initWorkMenu();
+</script>
+
+<style>
+  .work-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    anchor-name: --work-menu;
+  }
+
+  @media (hover: hover) {
+    .work-button:hover {
+      color: var(--color-link-hover);
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+  }
+
+  .work-list {
+    --color-focus: var(--color-focus-on-dark);
+
+    inset: auto;
+    width: max-content;
+    margin: var(--space-3) 0 0;
+    padding: var(--space-4) var(--space-5) var(--space-5);
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: var(--color-menu-bg);
+    box-shadow: var(--shadow-menu);
+    color: var(--color-menu-text);
+    opacity: 0;
+    translate: 0 -15px;
+    transition:
+      opacity 0.3s ease,
+      translate 0.3s ease,
+      display 0.3s allow-discrete,
+      overlay 0.3s allow-discrete;
+    position-anchor: --work-menu;
+    position-area: bottom;
+  }
+
+  .work-list:popover-open {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .work-list:popover-open {
+      opacity: 0;
+      translate: 0 -15px;
+    }
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    padding: var(--space-2);
+    color: var(--color-menu-text);
+    font-size: var(--text-md);
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  @media (hover: hover) {
+    a:hover {
+      color: var(--color-menu-hover);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .work-list {
+      transition: none;
+    }
+  }
+</style>

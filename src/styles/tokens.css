@@ -19,6 +19,7 @@
   --color-menu-text: light-dark(#fff, #fefaf6);
   --color-menu-hover: #cdcdcd;
   --color-focus: light-dark(#1d4ed8, #93b4ff);
+  --color-focus-on-dark: #93b4ff;
   --color-image-shadow: light-dark(rgb(0 21 64 / 14%), rgb(0 0 0 / 55%));
 
   /* Project tiles */

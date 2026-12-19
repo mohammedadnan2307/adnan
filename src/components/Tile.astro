@@ -100,7 +100,9 @@ if (!image) throw new Error(`Missing tile image: src/assets/projects/${project.i
     justify-items: center;
   }
 
+  /* Block, so the auto margins centre it: the <picture> around it is as wide as the row. */
   .tile-holder :global(img) {
+    display: block;
     max-width: min(100%, 580px);
     height: auto;
     margin: var(--space-8) auto;

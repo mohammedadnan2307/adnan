@@ -30,6 +30,20 @@ test('the first tile image loads straight away and the second lazily', async ({ 
   await expect(images.nth(0)).toHaveAttribute('alt', 'Polynomial Solver preview');
 });
 
+test('each tile image is centred in its tile', async ({ page }) => {
+  await page.goto('/');
+  for (const tile of await page.locator('.tile').all()) {
+    const tileBox = await tile.boundingBox();
+    const imageBox = await tile.locator('img').boundingBox();
+    expect(tileBox && imageBox).toBeTruthy();
+    if (tileBox && imageBox) {
+      const tileCentre = tileBox.x + tileBox.width / 2;
+      const imageCentre = imageBox.x + imageBox.width / 2;
+      expect(Math.abs(imageCentre - tileCentre)).toBeLessThan(2);
+    }
+  }
+});
+
 test('the pause button stops and restarts the tagline', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');

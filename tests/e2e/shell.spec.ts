@@ -56,33 +56,46 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
-test('a control focused while partly under the sticky header scrolls fully into view', async ({
+test('scrolling to an element leaves room for the sticky header', async ({ page }) => {
+  await page.goto('/');
+  const headerHeight = (await page.locator('.site-header').boundingBox())?.height ?? 0;
+  const scrollPadding = await page.evaluate(() =>
+    Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingBlockStart),
+  );
+  expect(headerHeight).toBeGreaterThan(0);
+  expect(scrollPadding).toBeGreaterThanOrEqual(headerHeight);
+});
+
+test('a small control focused while partly under the sticky header scrolls fully into view', async ({
   page,
   browserName,
 }) => {
-  test.skip(browserName === 'webkit', 'Safari does not move focus to buttons with Tab by default');
-  await page.goto('/');
+  test.skip(browserName === 'webkit', 'Safari does not move focus to links with Tab by default');
+  await page.goto(MISSING);
+  // Room to scroll: the 404 page is shorter than the window.
+  await page.evaluate(() => {
+    document.body.style.paddingBottom = '2000px';
+  });
   const header = page.locator('.site-header');
-  const pause = page.getByRole('button', { name: 'Pause animation' });
-  await page.locator('.tile').first().focus();
-
-  // Scroll so the top half of the pause button sits under the sticky header.
+  const link = page.getByRole('link', { name: 'Back to the home page' });
   const headerHeight = (await header.boundingBox())?.height ?? 0;
-  const pauseHeight = (await pause.boundingBox())?.height ?? 0;
-  const pauseTop = await pause.evaluate(
+  const linkHeight = (await link.boundingBox())?.height ?? 0;
+  const linkTop = await link.evaluate(
     (element) => element.getBoundingClientRect().top + window.scrollY,
   );
+  // Scroll so the top half of the link sits under the sticky header.
   await page.evaluate(
     (top) => {
       window.scrollTo({ top, behavior: 'instant' });
     },
-    pauseTop - headerHeight + pauseHeight / 2,
+    linkTop - headerHeight + linkHeight / 2,
   );
-
-  await page.keyboard.press('Shift+Tab');
-  await expect(pause).toBeFocused();
+  // The theme toggle is the last control in the header, so Tab moves to the link.
+  await page.getByRole('button', { name: /Switch to (light|dark) theme/ }).focus();
+  await page.keyboard.press('Tab');
+  await expect(link).toBeFocused();
   await expect
-    .poll(async () => (await pause.boundingBox())?.y ?? -1)
+    .poll(async () => (await link.boundingBox())?.y ?? -1)
     .toBeGreaterThanOrEqual(headerHeight);
 });
 

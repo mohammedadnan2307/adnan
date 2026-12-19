@@ -44,22 +44,11 @@ test('each tile image is centred in its tile', async ({ page }) => {
   }
 });
 
-test('the pause button stops and restarts the tagline', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/');
-  await page.getByRole('button', { name: 'Pause animation' }).click();
-  const firstLine = page.locator('.tagline-line').first();
-  await expect(firstLine).toHaveCSS('animation-play-state', 'paused');
-  await page.getByRole('button', { name: 'Play animation' }).click();
-  await expect(firstLine).toHaveCSS('animation-play-state', 'running');
-});
-
 test('with reduced motion, only the first tagline shows and nothing moves', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.getByText('A Software developer and Engineer')).toBeVisible();
   await expect(page.getByText('Passionate about Technology and Innovation')).toBeHidden();
-  await expect(page.getByRole('button', { name: 'Pause animation' })).toBeHidden();
 });
 
 test('screen readers hear only the first tagline line', async ({ page }) => {

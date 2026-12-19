@@ -1,0 +1,63 @@
+---
+import Logo from '../assets/logo.svg';
+import ThemeToggle from './ThemeToggle.astro';
+
+const isHome = Astro.url.pathname === '/';
+---
+
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <div class="nav-start"></div>
+    <a class="nav-logo" href="/" aria-label="Home" aria-current={isHome ? 'page' : undefined}>
+      <Logo aria-hidden="true" />
+    </a>
+    <div class="nav-end">
+      <ThemeToggle />
+    </div>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding-top: env(safe-area-inset-top);
+    background: var(--color-bg);
+  }
+
+  .site-nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: var(--space-4) max(var(--page-gutter), env(safe-area-inset-right)) var(--space-4)
+      max(var(--page-gutter), env(safe-area-inset-left));
+    font-family: var(--font-sans);
+  }
+
+  .nav-start {
+    display: flex;
+    align-items: center;
+    justify-self: start;
+  }
+
+  .nav-logo {
+    display: inline-grid;
+    place-items: center;
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+    color: var(--color-text);
+  }
+
+  .nav-logo :global(svg) {
+    width: 2rem;
+    height: auto;
+  }
+
+  .nav-end {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    justify-self: end;
+  }
+</style>

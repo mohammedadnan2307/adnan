@@ -14,10 +14,6 @@
       {
         "source": "/encrypt-decrypt",
         "destination": "/encrypt-decrypt/index.html"
-      },
-      {
-        "source": "**",
-        "destination": "/index.html"
       }
     ],
     "cleanUrls": true,

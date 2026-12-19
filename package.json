@@ -15,22 +15,26 @@
     "baseline:legacy": "playwright test -c playwright.baseline.config.ts",
     "lint": "eslint . && stylelint \"src/**/*.{css,astro}\" && prettier --check .",
     "format": "prettier --write .",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e"
+    "validate:html": "html-validate dist/404.html",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run validate:html && npm run test:e2e"
   },
   "dependencies": {
     "@fontsource-variable/cinzel": "5.3.1",
     "@fontsource-variable/merriweather": "5.3.1",
     "@fontsource-variable/montserrat": "5.3.1",
+    "@fortawesome/fontawesome-free": "7.3.1",
     "astro": "7.5.2"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
     "eslint": "10.17.0",
     "eslint-plugin-astro": "3.2.3",
     "globals": "17.15.0",
+    "html-validate": "11.29.0",
     "postcss-html": "2.0.1",
     "prettier": "3.10.3",
     "prettier-plugin-astro": "1.1.2",

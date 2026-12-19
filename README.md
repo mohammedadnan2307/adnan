@@ -32,3 +32,8 @@ You need Node 26: `.nvmrc` names the exact version, so with nvm run `nvm use`.
 The browser tests need their browsers once: `npx playwright install chromium firefox webkit`.
 
 Every pull request gets these checks and a preview link. Merging into `main` deploys the live site.
+
+## Credits
+
+- Icons: [Font Awesome Free](https://fontawesome.com) (CC BY 4.0)
+- Fonts: Cinzel, Merriweather and Montserrat (SIL Open Font License), self-hosted from [Fontsource](https://fontsource.org)

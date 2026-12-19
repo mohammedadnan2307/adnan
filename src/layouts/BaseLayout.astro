@@ -1,7 +1,6 @@
 ---
 import { Font } from 'astro:assets';
 
-import Footer from '../components/Footer.astro';
 import Nav from '../components/Nav.astro';
 import ThemeScript from '../components/ThemeScript.astro';
 import '../styles/tokens.css';
@@ -41,6 +40,5 @@ const { title, description } = Astro.props;
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer />
   </body>
 </html>

@@ -31,6 +31,9 @@ main {
   flex: 1;
   padding-inline: max(var(--page-gutter), env(safe-area-inset-left))
     max(var(--page-gutter), env(safe-area-inset-right));
+
+  /* Keeps the end of the page clear of the iPhone home bar. */
+  padding-block-end: env(safe-area-inset-bottom);
 }
 
 main:focus {

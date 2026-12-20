@@ -1,0 +1,158 @@
+---
+import { projects } from '../data/projects';
+import Icon from './Icon.astro';
+
+const path = Astro.url.pathname;
+const current = (href: string): 'page' | undefined => (path === href ? 'page' : undefined);
+---
+
+<button
+  type="button"
+  class="menu-button"
+  commandfor="mobile-menu"
+  command="show-modal"
+  aria-label="Open menu"
+  data-menu-open
+>
+  <Icon name="bars" />
+</button>
+<dialog id="mobile-menu" class="mobile-menu" aria-label="Menu">
+  <button
+    type="button"
+    class="menu-close"
+    commandfor="mobile-menu"
+    command="close"
+    aria-label="Close menu"
+    data-menu-close
+  >
+    <Icon name="xmark" />
+  </button>
+  <ul class="mobile-links">
+    <li>
+      <a href="/about/" aria-current={current('/about/')}>
+        About
+      </a>
+    </li>
+    {projects.map((project): unknown => (
+      <li>
+        <a href={project.href} aria-current={current(project.href)}>
+          {project.title}
+        </a>
+      </li>
+    ))}
+    <li>
+      <a href="mailto:mohammedadnan2307@gmail.com">Contact</a>
+    </li>
+  </ul>
+</dialog>
+
+<script>
+  import { initMobileMenu } from '../scripts/mobile-menu';
+
+  initMobileMenu();
+</script>
+
+<style>
+  .menu-button {
+    display: none;
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: var(--text-xl);
+    cursor: pointer;
+  }
+
+  @media (width < 640px) {
+    .menu-button {
+      display: inline-grid;
+      place-items: center;
+    }
+  }
+
+  .mobile-menu {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: calc(var(--space-6) + env(safe-area-inset-top))
+      max(var(--page-gutter), env(safe-area-inset-right))
+      calc(var(--space-6) + env(safe-area-inset-bottom))
+      max(var(--page-gutter), env(safe-area-inset-left));
+    border: 0;
+    background: var(--color-surface);
+    color: var(--color-text);
+    translate: -100% 0;
+    transition:
+      translate 0.3s ease 0.1s,
+      display 0.3s allow-discrete,
+      overlay 0.3s allow-discrete;
+  }
+
+  .mobile-menu[open] {
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .mobile-menu[open] {
+      translate: -100% 0;
+    }
+  }
+
+  .mobile-menu::backdrop {
+    background: transparent;
+  }
+
+  .menu-close {
+    position: absolute;
+    top: calc(var(--space-2) + env(safe-area-inset-top));
+    right: max(var(--space-2), env(safe-area-inset-right));
+    display: inline-grid;
+    place-items: center;
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text-muted);
+    font-size: 2rem;
+    cursor: pointer;
+  }
+
+  .mobile-links {
+    margin: var(--space-7) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mobile-links a {
+    display: block;
+    padding: var(--space-2);
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    line-height: 2.4;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  @media (hover: hover) {
+    .mobile-links a:hover {
+      color: var(--color-link-hover);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-menu {
+      transition: none;
+    }
+  }
+
+  :global(html:has(.mobile-menu[open])) {
+    overflow: hidden;
+  }
+</style>

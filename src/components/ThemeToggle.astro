@@ -1,0 +1,60 @@
+---
+import Icon from './Icon.astro';
+---
+
+<button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark theme">
+  <span class="theme-icon-moon">
+    <Icon name="moon" />
+  </span>
+  <span class="theme-icon-sun">
+    <Icon name="sun" />
+  </span>
+</button>
+
+<script>
+  import { initThemeToggle } from '../scripts/theme-toggle';
+
+  initThemeToggle();
+</script>
+
+<style>
+  .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: var(--text-lg);
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .theme-toggle:hover {
+      color: var(--color-link-hover);
+    }
+  }
+
+  .theme-icon-sun {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .theme-icon-sun {
+    display: inline;
+  }
+
+  :global(:root[data-theme='dark']) .theme-icon-moon {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .theme-icon-sun {
+      display: inline;
+    }
+
+    :global(:root:not([data-theme='light'])) .theme-icon-moon {
+      display: none;
+    }
+  }
+</style>

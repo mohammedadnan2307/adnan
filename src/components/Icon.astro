@@ -1,0 +1,30 @@
+---
+// Inline SVG icons from Font Awesome Free 7.3.1 (CC BY 4.0, credited in the README).
+// Each path uses currentColor, so icons follow the text colour in both themes.
+import Bars from '@fortawesome/fontawesome-free/svgs/solid/bars.svg';
+import Linkedin from '@fortawesome/fontawesome-free/svgs/brands/linkedin.svg';
+import Moon from '@fortawesome/fontawesome-free/svgs/solid/moon.svg';
+import Sun from '@fortawesome/fontawesome-free/svgs/solid/sun.svg';
+import XTwitter from '@fortawesome/fontawesome-free/svgs/brands/x-twitter.svg';
+import Xmark from '@fortawesome/fontawesome-free/svgs/solid/xmark.svg';
+
+const icons = {
+  bars: Bars,
+  linkedin: Linkedin,
+  moon: Moon,
+  sun: Sun,
+  'x-twitter': XTwitter,
+  xmark: Xmark,
+};
+
+export type IconName = keyof typeof icons;
+
+interface Props {
+  name: IconName;
+}
+
+const { name } = Astro.props;
+const Svg = icons[name];
+---
+
+<Svg class="icon" aria-hidden="true" />

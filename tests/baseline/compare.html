@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Today vs rebuilt: Home and 404</title>
+    <style>
+      body {
+        margin: 2rem;
+        font-family: system-ui, sans-serif;
+      }
+
+      section {
+        margin-bottom: 4rem;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        align-items: start;
+      }
+
+      figure {
+        margin: 0;
+      }
+
+      figcaption {
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+      }
+
+      img {
+        width: 100%;
+        border: 1px solid #ccc;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Today vs rebuilt</h1>
+    <p>
+      Open this file in a browser. Each row shows today's live site, then the rebuilt page in the
+      light and dark themes.
+    </p>
+
+    <section>
+      <h2>Home, phone (390 × 844)</h2>
+      <div class="row">
+        <figure>
+          <figcaption>Today</figcaption>
+          <img src="legacy/home-phone.jpg" alt="Today's Home on a phone" />
+        </figure>
+        <figure>
+          <figcaption>Rebuilt, light</figcaption>
+          <img src="rebuilt/home-phone-light.jpg" alt="Rebuilt Home on a phone, light theme" />
+        </figure>
+        <figure>
+          <figcaption>Rebuilt, dark</figcaption>
+          <img src="rebuilt/home-phone-dark.jpg" alt="Rebuilt Home on a phone, dark theme" />
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Home, tablet (820 × 1180)</h2>
+      <div class="row">
+        <figure>
+          <figcaption>Today</figcaption>
+          <img src="legacy/home-tablet.jpg" alt="Today's Home on a tablet" />
+        </figure>
+        <figure>
+          <figcaption>Rebuilt, light</figcaption>
+          <img src="rebuilt/home-tablet-light.jpg" alt="Rebuilt Home on a tablet, light theme" />
+        </figure>
+        <figure>
+          <figcaption>Rebuilt, dark</figcaption>
+          <img src="rebuilt/home-tablet-dark.jpg" alt="Rebuilt Home on a tablet, dark theme" />
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Home, desktop (1440 × 900)</h2>
+      <div class="row">
+        <figure>
+          <figcaption>Today</figcaption>
+          <img src="legacy/home-desktop.jpg" alt="Today's Home on a desktop" />
+        </figure>
+        <figure>
+          <figcaption>Rebuilt, light</figcaption>
+          <img src="rebuilt/home-desktop-light.jpg" alt="Rebuilt Home on a desktop, light theme" />
+        </figure>
+        <figure>
+          <figcaption>Rebuilt, dark</figcaption>
+          <img src="rebuilt/home-desktop-dark.jpg" alt="Rebuilt Home on a desktop, dark theme" />
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>404 page (new), phone, tablet and desktop, light theme</h2>
+      <div class="row">
+        <figure>
+          <figcaption>Phone</figcaption>
+          <img src="rebuilt/not-found-phone-light.jpg" alt="404 page on a phone" />
+        </figure>
+        <figure>
+          <figcaption>Tablet</figcaption>
+          <img src="rebuilt/not-found-tablet-light.jpg" alt="404 page on a tablet" />
+        </figure>
+        <figure>
+          <figcaption>Desktop</figcaption>
+          <img src="rebuilt/not-found-desktop-light.jpg" alt="404 page on a desktop" />
+        </figure>
+      </div>
+    </section>
+  </body>
+</html>

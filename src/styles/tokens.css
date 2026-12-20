@@ -1,0 +1,81 @@
+/*
+ * Design tokens: every colour, size and shadow the site uses, defined once.
+ * Colours are light-dark() pairs, so they follow `color-scheme`:
+ * the device setting by default, or the theme toggle's choice (`data-theme` on <html>).
+ * Breakpoints (media queries can't read custom properties):
+ * phone below 640px, tablet 640–1023px, desktop from 1024px.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Colour roles */
+  --color-bg: light-dark(#fefaf6, #161513);
+  --color-surface: light-dark(#fafafa, #201f1c);
+  --color-text: light-dark(#232320, #f2eee8);
+  --color-text-muted: light-dark(#5c5b55, #b8b2a8);
+  --color-link-hover: light-dark(#5c5b55, #d9d3c9);
+  --color-menu-bg: light-dark(#232320, #2c2b27);
+  --color-menu-text: light-dark(#fff, #fefaf6);
+  --color-menu-hover: #cdcdcd;
+  --color-focus: light-dark(#1d4ed8, #93b4ff);
+  --color-focus-on-dark: #93b4ff;
+  --color-image-shadow: light-dark(rgb(0 21 64 / 14%), rgb(0 0 0 / 55%));
+
+  /* Project tiles */
+  --tile-text: light-dark(#232320, #f2eee8);
+  --tile-polynomial-base: light-dark(#ffeec4, #3b3324);
+  --tile-polynomial-glow: light-dark(#f8c6ff, #5e2a66);
+  --tile-polynomial-glow-clear: light-dark(rgb(255 196 255 / 0%), rgb(94 42 102 / 0%));
+  --tile-encrypt-base: light-dark(#ffeaee, #3b272c);
+  --tile-encrypt-glow: light-dark(#dacdff, #3d3369);
+  --tile-encrypt-glow-clear: light-dark(rgb(218 205 255 / 0%), rgb(61 51 105 / 0%));
+  --tile-hover-bg: #191919;
+  --tile-hover-text: #fff;
+  --tile-hover-glow: rgb(10 207 131 / 62%);
+  --tile-hover-glow-clear: rgb(10 207 131 / 0%);
+
+  /* Type */
+  --font-display: var(--font-cinzel);
+  --font-serif: var(--font-merriweather);
+  --font-sans: var(--font-montserrat);
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-tile: clamp(2.25rem, 1.75rem + 1.5vw, 2.8125rem);
+  --text-display: clamp(2.75rem, 1.5rem + 5vw, 4.5rem);
+
+  /* The Home heading keeps today's 72px at every width, so it wraps onto two lines on phones. */
+  --text-hero: 4.5rem;
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 7rem;
+  --page-gutter: clamp(1rem, 4vw, 3rem);
+
+  /* Shape */
+  --radius-lg: 20px;
+  --shadow-menu: 0 4px 4px rgb(0 0 0 / 6%), 0 19px 20px rgb(0 0 0 / 15%);
+  --shadow-tile-hover: 0 8px 16px rgb(0 0 0 / 30%);
+  --shadow-image: 0 52px 74px var(--color-image-shadow);
+
+  /* Touch */
+  --touch-target: 44px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

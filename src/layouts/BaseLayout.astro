@@ -1,0 +1,44 @@
+---
+import { Font } from 'astro:assets';
+
+import Nav from '../components/Nav.astro';
+import ThemeScript from '../components/ThemeScript.astro';
+import '../styles/tokens.css';
+import '../styles/base.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#fefaf6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <ThemeScript />
+    <!-- Cinzel and Montserrat are small and on every first screen, so they're preloaded.
+         Merriweather (98 KB) isn't, to keep the first screen within budget (spec 5.3). -->
+    <Font cssVariable="--font-cinzel" preload />
+    <Font cssVariable="--font-montserrat" preload />
+    <Font cssVariable="--font-merriweather" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <Nav />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+  </body>
+</html>

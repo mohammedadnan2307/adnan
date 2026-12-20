@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page not found | Adnan"
+  description="This page doesn't exist. Head back to the home page."
+>
+  <section class="not-found">
+    <h1>Page not found</h1>
+    <p>The page you're looking for doesn't exist or has moved.</p>
+    <a class="home-link" href="/">
+      Back to the home page
+    </a>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: center;
+    max-width: 40rem;
+    margin: clamp(var(--space-8), 12vw, 10rem) auto var(--space-8);
+    text-align: center;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--text-lg);
+  }
+
+  .home-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    padding-inline: var(--space-5);
+    border-radius: 999px;
+    background: var(--color-menu-bg);
+    color: var(--color-menu-text);
+    text-decoration: none;
+  }
+
+  @media (hover: hover) {
+    .home-link:hover {
+      color: var(--color-menu-hover);
+    }
+  }
+</style>

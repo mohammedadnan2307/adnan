@@ -12,8 +12,8 @@
     "typecheck": "astro check",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "baseline:legacy": "playwright test -c playwright.baseline.config.ts",
-    "capture:rebuilt": "playwright test -c playwright.capture.config.ts",
+    "baseline:legacy": "playwright test -c tests/baseline/playwright.config.ts",
+    "capture:rebuilt": "playwright test -c tests/capture/playwright.config.ts",
     "lint": "astro sync && eslint . && stylelint \"src/**/*.{css,astro}\" && prettier --check .",
     "format": "prettier --write .",
     "validate:html": "html-validate dist/index.html dist/404.html",
@@ -44,5 +44,49 @@
     "typescript": "6.0.3",
     "typescript-eslint": "8.76.0",
     "vitest": "5.1.2"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "printWidth": 100,
+    "plugins": [
+      "prettier-plugin-astro"
+    ],
+    "overrides": [
+      {
+        "files": "*.astro",
+        "options": {
+          "parser": "astro"
+        }
+      }
+    ]
+  },
+  "stylelint": {
+    "extends": [
+      "stylelint-config-standard"
+    ],
+    "overrides": [
+      {
+        "files": [
+          "**/*.astro"
+        ],
+        "customSyntax": "postcss-html"
+      }
+    ],
+    "rules": {
+      "selector-pseudo-class-no-unknown": [
+        true,
+        {
+          "ignorePseudoClasses": [
+            "global"
+          ]
+        }
+      ]
+    },
+    "ignoreFiles": [
+      "public/**",
+      "dist/**",
+      "docs/**",
+      ".superpowers/**"
+    ]
   }
 }

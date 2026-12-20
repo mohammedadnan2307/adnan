@@ -19,4 +19,6 @@ firebase-debug.*.log*
 
 # Local settings and caches
 .env
+.env.*
+.DS_Store
 .eslintcache

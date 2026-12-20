@@ -106,8 +106,10 @@ test('on a computer, a click outside closes the panel', async ({ page, isMobile 
   await page.goto('/');
   await chatButton(page).click();
   await expect(chatPanel(page)).toBeVisible();
+  const url = page.url();
   await page.mouse.click(20, 400);
   await expect(chatPanel(page)).toBeHidden();
+  expect(page.url()).toBe(url);
 });
 
 test('on a phone, the panel fills the screen', async ({ page, isMobile }) => {
@@ -122,6 +124,28 @@ test('on a phone, the panel fills the screen', async ({ page, isMobile }) => {
     expect(box.width).toBeGreaterThanOrEqual(viewport.width - 1);
     expect(box.height).toBeGreaterThanOrEqual(viewport.height - 1);
   }
+});
+
+test('on a phone, the page behind the open panel is inert, and comes back when it closes', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'phones only');
+  await stubChat(page);
+  await page.goto('/');
+  await chatButton(page).click();
+  await expect(chatPanel(page)).toBeVisible();
+  // Everything in <body> except the chat's <aside> is inert while the panel is open.
+  const inertWhileOpen = await page.evaluate(() =>
+    Array.from(document.body.children)
+      .filter((element) => !element.querySelector('[data-chat-panel]'))
+      .map((element) => element.hasAttribute('inert')),
+  );
+  expect(inertWhileOpen.length).toBeGreaterThan(0);
+  expect(inertWhileOpen.every(Boolean)).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(chatPanel(page)).toBeHidden();
+  expect(await page.locator('body > [inert]').count()).toBe(0);
 });
 
 test('with Data Saver on, the chat loads only when the visitor reaches for the button', async ({

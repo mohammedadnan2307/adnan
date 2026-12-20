@@ -17,7 +17,18 @@ const { title, description } = Astro.props;
 // Supporting browsers pre-render a page of this site when the visitor shows intent to open
 // it (spec 5.2). They skip this under Data Saver; other browsers ignore the rules.
 const SPECULATION_RULES = JSON.stringify({
-  prerender: [{ source: 'document', where: { href_matches: '/*' }, eagerness: 'moderate' }],
+  prerender: [
+    {
+      source: 'document',
+      where: {
+        and: [
+          { href_matches: '/*' },
+          { not: { selector_matches: '[download], [data-no-prerender]' } },
+        ],
+      },
+      eagerness: 'moderate',
+    },
+  ],
 });
 ---
 

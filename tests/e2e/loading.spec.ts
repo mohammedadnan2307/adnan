@@ -77,7 +77,18 @@ test('the page asks supporting browsers to pre-render the next page on intent', 
   await page.goto('/');
   const rules = await page.locator('script[type="speculationrules"]').textContent();
   expect(JSON.parse(rules ?? '{}') as unknown).toEqual({
-    prerender: [{ source: 'document', where: { href_matches: '/*' }, eagerness: 'moderate' }],
+    prerender: [
+      {
+        source: 'document',
+        where: {
+          and: [
+            { href_matches: '/*' },
+            { not: { selector_matches: '[download], [data-no-prerender]' } },
+          ],
+        },
+        eagerness: 'moderate',
+      },
+    ],
   });
 });
 

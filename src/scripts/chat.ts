@@ -19,8 +19,7 @@ function setPageInert(panel: HTMLElement, inert: boolean, made: Element[]): void
  * - The panel holds Chatbase's official iframe. It's created in the background step, or as soon
  *   as the visitor reaches for the chat button, so it's usually ready before the panel opens.
  * - Until the iframe has loaded, the panel shows a spinner.
- * - If it hasn't loaded within CHAT_LOAD_TIMEOUT_MS, the panel says so, next to the email link
- *   that's always there.
+ * - If it hasn't loaded within CHAT_LOAD_TIMEOUT_MS, the panel says so.
  */
 export function initChat(): void {
   const button = document.querySelector<HTMLButtonElement>('[data-chat-button]');

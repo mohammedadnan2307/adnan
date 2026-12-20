@@ -4,7 +4,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { CHAT_STUB, CHATBASE, stubChat, turnOnDataSaver } from './helpers';
 
 const chatButton = (page: Page) => page.getByRole('button', { name: 'Chat with Ady', exact: true });
-const chatPanel = (page: Page) => page.getByRole('dialog', { name: 'Ady', exact: true });
+const chatPanel = (page: Page) => page.getByRole('dialog', { name: 'Chat with Ady', exact: true });
 const chatFrame = (page: Page) => page.locator('[data-chat-panel] iframe');
 
 test('the chat button is part of the page, in the bottom right corner', async ({ page }) => {
@@ -59,12 +59,9 @@ test('a tap opens the panel at once, with a spinner until the chat has loaded', 
   answer();
   await expect(panel.locator('iframe')).toBeVisible();
   await expect(panel.getByRole('status')).toBeHidden();
-  await expect(panel.getByRole('link', { name: 'Or email me' })).toBeVisible();
 });
 
-test('if the chat never loads, the panel says so after 10 seconds, next to the email link', async ({
-  page,
-}) => {
+test('if the chat never loads, the panel says so after 10 seconds', async ({ page }) => {
   await page.clock.install();
   await page.route(CHATBASE, () => undefined); // never answers
   await page.goto('/');
@@ -73,10 +70,6 @@ test('if the chat never loads, the panel says so after 10 seconds, next to the e
   await expect(panel.getByRole('status')).toHaveText('Loading the chat…');
   await page.clock.runFor(10_000);
   await expect(panel.getByRole('status')).toHaveText("Chat couldn't load.");
-  await expect(panel.getByRole('link', { name: 'Or email me' })).toHaveAttribute(
-    'href',
-    'mailto:mohammedadnan2307@gmail.com',
-  );
 });
 
 test('opening moves focus into the panel; Escape closes it and returns focus to the button', async ({

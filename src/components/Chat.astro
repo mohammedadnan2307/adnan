@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 
 import avatar from '../assets/chat-avatar.jpg';
 import { CHAT_IFRAME_URL } from '../config/chat';
-import { CONTACT_EMAIL } from '../config/site';
 import Icon from './Icon.astro';
 ---
 
@@ -31,32 +30,26 @@ import Icon from './Icon.astro';
     id="chat-panel"
     class="chat-panel"
     popover
-    aria-labelledby="chat-title"
+    aria-label="Chat with Ady"
     data-chat-panel
     data-src={CHAT_IFRAME_URL}
   >
-    <div class="chat-header">
-      <h2 id="chat-title">Ady</h2>
-      <button
-        type="button"
-        class="chat-close"
-        popovertarget="chat-panel"
-        popovertargetaction="hide"
-        aria-label="Close chat"
-        data-chat-close
-      >
-        <Icon name="xmark" />
-      </button>
-    </div>
+    <button
+      type="button"
+      class="chat-close"
+      popovertarget="chat-panel"
+      popovertargetaction="hide"
+      aria-label="Close chat"
+      data-chat-close
+    >
+      <Icon name="xmark" />
+    </button>
     <div class="chat-body" data-chat-body>
       <p class="chat-status" role="status">
         <span class="chat-spinner" aria-hidden="true"></span>
         <span data-chat-status-text>Loading the chat…</span>
       </p>
     </div>
-    <p class="chat-email">
-      <a href={`mailto:${CONTACT_EMAIL}`}>Or email me</a>
-    </p>
   </dialog>
 </aside>
 
@@ -125,7 +118,7 @@ import Icon from './Icon.astro';
 
   .chat-panel:popover-open {
     display: grid;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: 1fr;
     opacity: 1;
     translate: 0 0;
   }
@@ -152,23 +145,12 @@ import Icon from './Icon.astro';
     }
   }
 
-  .chat-header {
-    display: flex;
-    gap: var(--space-3);
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
-  }
-
-  h2 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: var(--text-lg);
-  }
-
   .chat-close {
+    position: absolute;
+    top: calc(var(--space-2) + env(safe-area-inset-top));
+    right: 3.5rem;
+    z-index: 1;
     display: inline-grid;
-    flex: none;
     place-items: center;
     min-width: var(--touch-target);
     min-height: var(--touch-target);
@@ -178,6 +160,11 @@ import Icon from './Icon.astro';
     color: var(--color-text-muted);
     font-size: var(--text-xl);
     cursor: pointer;
+  }
+
+  /* Over Chatbase's bar, which is white in both themes. */
+  .chat-panel[data-state='ready'] .chat-close {
+    color: var(--color-menu-bg);
   }
 
   .chat-body {
@@ -232,27 +219,6 @@ import Icon from './Icon.astro';
   .chat-panel[data-state='ready'] .chat-status,
   .chat-panel[data-state='failed'] .chat-spinner {
     display: none;
-  }
-
-  .chat-email {
-    margin: 0;
-    padding: var(--space-2) var(--space-5) var(--space-3);
-    font-size: var(--text-sm);
-    text-align: center;
-  }
-
-  .chat-email a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--touch-target);
-    padding-inline: var(--space-3);
-    color: var(--color-text);
-  }
-
-  @media (hover: hover) {
-    .chat-email a:hover {
-      color: var(--color-link-hover);
-    }
   }
 
   @keyframes chat-spin {

@@ -21,6 +21,12 @@ export function initThemeToggle(): void {
   const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
   if (!button) return;
   button.setAttribute('aria-label', labelFor(currentTheme()));
+  // ThemeScript catches up on pages shown again or after pre-rendering. Keep the label in step.
+  const refreshLabel = (): void => {
+    button.setAttribute('aria-label', labelFor(currentTheme()));
+  };
+  document.addEventListener('prerenderingchange', refreshLabel);
+  window.addEventListener('pageshow', refreshLabel);
 
   button.addEventListener('click', (event) => {
     const root = document.documentElement;

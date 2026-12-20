@@ -1,14 +1,23 @@
 ---
-// Runs in <head>, before the page is painted, so a remembered theme never flashes the wrong colours.
+// Runs in <head>, before the page is painted, so a remembered theme never flashes the wrong
+// colours. It also catches up when a page is shown again from the back/forward cache, or after
+// being pre-rendered (spec 5.2), in case the visitor switched themes in between.
 ---
 
 <script is:inline>
   (() => {
-    try {
-      const theme = localStorage.getItem('theme');
-      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
-    } catch {
-      // Storage is blocked: follow the device setting.
-    }
+    const apply = () => {
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {
+        // Storage is blocked: follow the device setting.
+      }
+    };
+    apply();
+    document.addEventListener('prerenderingchange', apply);
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) apply();
+    });
   })();
 </script>

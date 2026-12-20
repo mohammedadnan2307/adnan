@@ -1,0 +1,229 @@
+---
+import { Image } from 'astro:assets';
+
+import avatar from '../assets/chat-avatar.jpg';
+import { CHAT_IFRAME_URL } from '../config/chat';
+import Icon from './Icon.astro';
+---
+
+<!-- A labelled landmark, so the button isn't page content outside every landmark (axe "region"). -->
+<aside aria-label="Chat">
+  <button
+    type="button"
+    class="chat-button"
+    popovertarget="chat-panel"
+    aria-label="Chat with Ady"
+    data-chat-button
+  >
+    <Image
+      src={avatar}
+      alt=""
+      width={56}
+      height={56}
+      densities={[1, 2, 3]}
+      loading="eager"
+      fetchpriority="low"
+    />
+  </button>
+
+  <dialog
+    id="chat-panel"
+    class="chat-panel"
+    popover
+    aria-label="Chat with Ady"
+    data-chat-panel
+    data-src={CHAT_IFRAME_URL}
+  >
+    <button
+      type="button"
+      class="chat-close"
+      popovertarget="chat-panel"
+      popovertargetaction="hide"
+      aria-label="Close chat"
+      data-chat-close
+    >
+      <Icon name="xmark" />
+    </button>
+    <div class="chat-body" data-chat-body>
+      <p class="chat-status" role="status">
+        <span class="chat-spinner" aria-hidden="true"></span>
+        <span data-chat-status-text>Loading the chat…</span>
+      </p>
+    </div>
+  </dialog>
+</aside>
+
+<script>
+  import { initChat } from '../scripts/chat';
+
+  initChat();
+</script>
+
+<style>
+  .chat-button {
+    position: fixed;
+    right: max(var(--space-4), env(safe-area-inset-right));
+    bottom: max(var(--space-4), env(safe-area-inset-bottom));
+    z-index: 20;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-menu-bg);
+    box-shadow: var(--shadow-chat-button);
+    cursor: pointer;
+    transition: scale 0.2s ease;
+  }
+
+  .chat-button :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (hover: hover) {
+    .chat-button:hover {
+      scale: 1.06;
+    }
+  }
+
+  /* A popover: Escape and a click outside close it natively. */
+  .chat-panel {
+    inset: auto;
+    right: max(var(--space-4), env(safe-area-inset-right));
+    bottom: calc(3.5rem + 2 * var(--space-4) + env(safe-area-inset-bottom));
+    width: min(25rem, 100vw - 2 * var(--space-4));
+    height: min(40rem, 100dvh - 3.5rem - 4 * var(--space-4));
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-menu);
+    color: var(--color-text);
+    opacity: 0;
+    translate: 0 var(--space-3);
+    transition:
+      opacity 0.2s ease,
+      translate 0.2s ease,
+      display 0.2s allow-discrete,
+      overlay 0.2s allow-discrete;
+  }
+
+  .chat-panel:popover-open {
+    display: grid;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .chat-panel:popover-open {
+      opacity: 0;
+      translate: 0 var(--space-3);
+    }
+  }
+
+  @media (width < 640px) {
+    .chat-panel {
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+        env(safe-area-inset-left);
+      border-radius: 0;
+    }
+
+    :global(html:has(.chat-panel:popover-open)) {
+      overflow: hidden;
+    }
+  }
+
+  .chat-close {
+    position: absolute;
+    top: calc(var(--space-2) + env(safe-area-inset-top));
+    right: 3.5rem;
+    z-index: 1;
+    display: inline-grid;
+    place-items: center;
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text-muted);
+    font-size: var(--text-xl);
+    cursor: pointer;
+  }
+
+  /* Over Chatbase's bar, which is white in both themes. */
+  .chat-panel[data-state='ready'] .chat-close {
+    color: var(--color-menu-bg);
+  }
+
+  .chat-body {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 0;
+  }
+
+  .chat-body :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    visibility: hidden;
+  }
+
+  .chat-status {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+    margin: 0;
+    padding: var(--space-5);
+    color: var(--color-text-muted);
+  }
+
+  .chat-spinner {
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid currentcolor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: chat-spin 0.8s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chat-button,
+    .chat-panel {
+      transition: none;
+    }
+
+    .chat-spinner {
+      animation: none;
+    }
+  }
+
+  .chat-panel[data-state='ready'] .chat-body :global(iframe) {
+    visibility: visible;
+  }
+
+  .chat-panel[data-state='ready'] .chat-status,
+  .chat-panel[data-state='failed'] .chat-spinner {
+    display: none;
+  }
+
+  @keyframes chat-spin {
+    to {
+      rotate: 1turn;
+    }
+  }
+</style>

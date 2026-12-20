@@ -114,4 +114,13 @@ test.describe('phone menu', () => {
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
   });
+
+  test('the phone menu stays on screen until its closing slide has finished', async ({ page }) => {
+    await page.goto(PAGE);
+    const durations = await page
+      .locator('#mobile-menu')
+      .evaluate((menu) => getComputedStyle(menu).transitionDuration);
+    // The slide waits 0.1 s and then runs 0.3 s, so display and overlay must last 0.4 s.
+    expect(durations).toBe('0.3s, 0.4s, 0.4s');
+  });
 });

@@ -1,6 +1,7 @@
 ---
 import { Font } from 'astro:assets';
 
+import Chat from '../components/Chat.astro';
 import Nav from '../components/Nav.astro';
 import ThemeScript from '../components/ThemeScript.astro';
 import '../styles/tokens.css';
@@ -12,6 +13,23 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+
+// Supporting browsers pre-render a page of this site when the visitor shows intent to open
+// it (spec 5.2). They skip this under Data Saver; other browsers ignore the rules.
+const SPECULATION_RULES = JSON.stringify({
+  prerender: [
+    {
+      source: 'document',
+      where: {
+        and: [
+          { href_matches: '/*' },
+          { not: { selector_matches: '[download], [data-no-prerender]' } },
+        ],
+      },
+      eagerness: 'moderate',
+    },
+  ],
+});
 ---
 
 <!doctype html>
@@ -31,6 +49,7 @@ const { title, description } = Astro.props;
     <Font cssVariable="--font-cinzel" preload />
     <Font cssVariable="--font-montserrat" preload />
     <Font cssVariable="--font-merriweather" />
+    <script type="speculationrules" is:inline set:html={SPECULATION_RULES} />
   </head>
   <body>
     <a class="skip-link" href="#main">
@@ -40,5 +59,11 @@ const { title, description } = Astro.props;
     <main id="main" tabindex="-1">
       <slot />
     </main>
+    <Chat />
+    <script>
+      import { prefetchLinks } from '../lib/loading/links';
+
+      prefetchLinks();
+    </script>
   </body>
 </html>

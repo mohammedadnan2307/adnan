@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 // WCAG contrast (spec Section 4.1): 4.5:1 for text, 3:1 for focus outlines and icons.
-const css = readFileSync(new URL('./tokens.css', import.meta.url), 'utf8');
+const css = readFileSync(new URL('../../../src/styles/tokens.css', import.meta.url), 'utf8');
 
 type Scheme = 'light' | 'dark';
 type Rgb = [number, number, number];

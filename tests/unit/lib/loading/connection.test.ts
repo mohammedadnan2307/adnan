@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { prefersLessData } from './connection';
+import { prefersLessData } from '../../../../src/lib/loading/connection';
 
 describe('prefersLessData', () => {
   it('is false when the browser reports nothing, as Safari and Firefox do', () => {

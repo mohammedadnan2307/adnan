@@ -1,6 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { afterFirstScreen, type BackgroundEnvironment, IDLE_TIMEOUT_MS } from './background';
+import {
+  afterFirstScreen,
+  type BackgroundEnvironment,
+  IDLE_TIMEOUT_MS,
+} from '../../../../src/lib/loading/background';
 
 type Callback = () => void;
 

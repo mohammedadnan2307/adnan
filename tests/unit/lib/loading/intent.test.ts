@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { onIntent } from './intent';
+import { onIntent } from '../../../../src/lib/loading/intent';
 
 /** A pointer event as the browser sends it; Node has no PointerEvent, so the type is added. */
 function pointer(type: string, pointerType: string): Event {

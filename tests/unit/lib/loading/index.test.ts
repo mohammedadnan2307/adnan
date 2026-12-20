@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import type { BackgroundEnvironment } from './background';
-import { loadWhenNeeded } from './index';
+import type { BackgroundEnvironment } from '../../../../src/lib/loading/background';
+import { loadWhenNeeded } from '../../../../src/lib/loading/index';
 
 /** A loaded page whose idle callbacks the test fires by hand. */
 function loadedPage(connection?: BackgroundEnvironment['connection']) {

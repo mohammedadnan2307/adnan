@@ -12,6 +12,12 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+
+// Supporting browsers pre-render a page of this site when the visitor shows intent to open
+// it (spec 5.2). They skip this under Data Saver; other browsers ignore the rules.
+const SPECULATION_RULES = JSON.stringify({
+  prerender: [{ source: 'document', where: { href_matches: '/*' }, eagerness: 'moderate' }],
+});
 ---
 
 <!doctype html>
@@ -31,6 +37,7 @@ const { title, description } = Astro.props;
     <Font cssVariable="--font-cinzel" preload />
     <Font cssVariable="--font-montserrat" preload />
     <Font cssVariable="--font-merriweather" />
+    <script type="speculationrules" is:inline set:html={SPECULATION_RULES} />
   </head>
   <body>
     <a class="skip-link" href="#main">
@@ -40,5 +47,10 @@ const { title, description } = Astro.props;
     <main id="main" tabindex="-1">
       <slot />
     </main>
+    <script>
+      import { prefetchLinks } from '../lib/loading/links';
+
+      prefetchLinks();
+    </script>
   </body>
 </html>

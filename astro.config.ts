@@ -10,6 +10,9 @@ export default defineConfig({
   site: SITE_URL,
   trailingSlash: 'always',
   build: { format: 'directory' },
+  // src/lib/loading/links.ts calls prefetch() after the first screen (spec 5.2). Astro's
+  // own prefetchAll stays off, because it doesn't wait for the first screen.
+  prefetch: { prefetchAll: false },
   fonts: [
     {
       provider: localFonts,

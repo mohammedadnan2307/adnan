@@ -1,4 +1,6 @@
 ---
+import type { ImageMetadata } from 'astro';
+
 import TaglineRotator from '../components/TaglineRotator.astro';
 import Tile from '../components/Tile.astro';
 import { projects } from '../data/projects';
@@ -10,6 +12,16 @@ const taglines = [
   'Passionate about Technology and Innovation',
   'Checkout my Projects right here',
 ] as const;
+
+const images = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*.{jpg,png}', {
+  eager: true,
+});
+
+function projectImage(file: string): ImageMetadata {
+  const image = images[`../assets/projects/${file}`]?.default;
+  if (!image) throw new Error(`Missing tile image: src/assets/projects/${file}`);
+  return image;
+}
 ---
 
 <BaseLayout title="Adnan" description="Hi, I'm Adnan. Check out my projects right here.">
@@ -19,7 +31,14 @@ const taglines = [
   </section>
   <section class="work-tiles" aria-label="Projects">
     {projects.map((project, index): unknown => (
-      <Tile project={project} priority={index === 0} />
+      <Tile
+        title={project.tileTitle}
+        variant={project.slug}
+        href={project.href}
+        image={projectImage(project.imageFile)}
+        imageAlt={project.imageAlt}
+        priority={index === 0}
+      />
     ))}
   </section>
 </BaseLayout>

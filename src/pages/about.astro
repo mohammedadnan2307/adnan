@@ -1,0 +1,142 @@
+---
+import { Image } from 'astro:assets';
+
+import chess from '../assets/about/chess.png';
+import code from '../assets/about/code.png';
+import dance from '../assets/about/dance.jpg';
+import portrait from '../assets/about/portrait.png';
+import Tile from '../components/Tile.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About | Adnan"
+  description="About Adnan: a software developer who enjoys code, chess, dance, films and music."
+>
+  <section class="intro" aria-labelledby="about-title">
+    <div class="avatar">
+      <Image
+        src={portrait}
+        alt="Photo of Adnan"
+        widths={[290, 580]}
+        sizes="(width < 640px) 90vw, 580px"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="intro-text">
+      <h1 id="about-title">About Adnan</h1>
+      <p>
+        Hey there! So glad you stumbled upon my little corner of the internet. Something about me, I
+        enjoy working on cutting-edge projects and developing new technologies in the hope that
+        these will one day translate back to the real world and have a direct impact on our lives.
+      </p>
+      <p>
+        Outside work, I enjoy listening to and playing music, watching evocative cinema and
+        exploring the world.
+      </p>
+    </div>
+  </section>
+
+  <section class="interests" aria-labelledby="interests-title">
+    <h2 id="interests-title">Interests</h2>
+    <Tile
+      title="Code"
+      variant="code"
+      href="https://github.com/mohammedadnan2307"
+      image={code}
+      imageAlt="Code projects"
+      headingLevel={3}
+    />
+    <Tile
+      title="Chess"
+      variant="chess"
+      href="https://lichess.org/@/Adnan-Y"
+      image={chess}
+      imageAlt="Chess on Lichess"
+      headingLevel={3}
+      roundImage
+    />
+    <Tile
+      title="Dance"
+      variant="dance"
+      href="https://www.instagram.com/p/CJY8qtCHzKO/"
+      image={dance}
+      imageAlt="Dance performance"
+      headingLevel={3}
+    />
+  </section>
+</BaseLayout>
+
+<style>
+  .intro {
+    display: grid;
+    gap: var(--space-7);
+    justify-items: center;
+    max-width: min(90%, 75rem);
+    margin: clamp(var(--space-7), 8vw, 9rem) auto var(--space-8);
+  }
+
+  .avatar {
+    overflow: hidden;
+    max-width: 36.25rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-image);
+  }
+
+  .avatar :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  h1 {
+    margin: 0 0 var(--space-5);
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.8rem + 0.5vw, 2.1875rem);
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .intro-text p {
+    margin: 0 0 var(--space-4);
+    font-family: var(--font-serif);
+    font-size: var(--text-lg);
+    line-height: 2;
+    text-align: justify;
+  }
+
+  .interests {
+    display: grid;
+    gap: clamp(var(--space-8), 8vw, var(--space-9));
+    max-width: min(90%, 72rem);
+    margin: 0 auto var(--space-8);
+  }
+
+  .interests h2 {
+    margin: var(--space-6) 0 0;
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 2.5rem + 1.5vw, 4rem);
+    font-weight: 500;
+    text-align: center;
+  }
+
+  @media (width >= 1024px) {
+    .intro {
+      grid-template-columns: repeat(2, minmax(0, 36.25rem));
+      align-items: center;
+      justify-content: center;
+    }
+
+    .intro-text {
+      padding: 0 var(--space-7) var(--space-8);
+    }
+
+    h1 {
+      text-align: start;
+    }
+  }
+</style>

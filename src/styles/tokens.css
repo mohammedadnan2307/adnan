@@ -67,6 +67,7 @@
   --shadow-menu: 0 4px 4px rgb(0 0 0 / 6%), 0 19px 20px rgb(0 0 0 / 15%);
   --shadow-tile-hover: 0 8px 16px rgb(0 0 0 / 30%);
   --shadow-image: 0 52px 74px var(--color-image-shadow);
+  --shadow-chat-button: 0 4px 8px rgb(0 0 0 / 20%);
 
   /* Touch */
   --touch-target: 44px;

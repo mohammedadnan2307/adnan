@@ -1,6 +1,7 @@
 ---
 import { Font } from 'astro:assets';
 
+import Chat from '../components/Chat.astro';
 import Nav from '../components/Nav.astro';
 import ThemeScript from '../components/ThemeScript.astro';
 import '../styles/tokens.css';
@@ -47,6 +48,7 @@ const SPECULATION_RULES = JSON.stringify({
     <main id="main" tabindex="-1">
       <slot />
     </main>
+    <Chat />
     <script>
       import { prefetchLinks } from '../lib/loading/links';
 

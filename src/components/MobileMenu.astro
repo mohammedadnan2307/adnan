@@ -1,4 +1,5 @@
 ---
+import { CONTACT_EMAIL } from '../config/site';
 import { projects } from '../data/projects';
 import Icon from './Icon.astro';
 
@@ -41,7 +42,7 @@ const current = (href: string): 'page' | undefined => (path === href ? 'page' : 
       </li>
     ))}
     <li>
-      <a href="mailto:mohammedadnan2307@gmail.com">Contact</a>
+      <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>
     </li>
   </ul>
 </dialog>
@@ -85,10 +86,12 @@ const current = (href: string): 'page' | undefined => (path === href ? 'page' : 
     background: var(--color-surface);
     color: var(--color-text);
     translate: -100% 0;
+
+    /* The slide waits 0.1 s and then runs 0.3 s, so display and overlay last 0.4 s. */
     transition:
       translate 0.3s ease 0.1s,
-      display 0.3s allow-discrete,
-      overlay 0.3s allow-discrete;
+      display 0.4s allow-discrete,
+      overlay 0.4s allow-discrete;
   }
 
   .mobile-menu[open] {

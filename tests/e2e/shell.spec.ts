@@ -51,7 +51,8 @@ for (const scheme of ['light', 'dark'] as const) {
   test(`the 404 page has no accessibility violations (${scheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme });
     await page.goto(MISSING);
-    const results = await new AxeBuilder({ page }).analyze();
+    // The chat's iframe is Chatbase's page: ours to embed, not to change.
+    const results = await new AxeBuilder({ page }).exclude('[data-chat-panel] iframe').analyze();
     expect(results.violations).toEqual([]);
   });
 }

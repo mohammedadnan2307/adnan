@@ -4,7 +4,11 @@ import code from '../assets/about/code.png';
 import dance from '../assets/about/dance.jpg';
 import AvatarClip from '../components/AvatarClip.astro';
 import Tile from '../components/Tile.astro';
+import WatchRow from '../components/WatchRow.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getRecentWatches } from '../lib/letterboxd/index';
+
+const watches = await getRecentWatches();
 ---
 
 <BaseLayout
@@ -54,6 +58,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       imageAlt="Dance performance"
       headingLevel={3}
     />
+    <Tile title="Recent Watches" variant="movie" headingLevel={3} darkOnHover>
+      <WatchRow films={watches.films} />
+    </Tile>
   </section>
 </BaseLayout>
 
@@ -86,6 +93,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   .interests {
     display: grid;
+
+    /* Without this, the grid grows to fit the poster row instead of letting it scroll. */
+    grid-template-columns: minmax(0, 1fr);
     gap: clamp(var(--space-8), 8vw, var(--space-9));
     max-width: min(90%, 72rem);
     margin: 0 auto var(--space-8);

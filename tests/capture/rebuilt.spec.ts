@@ -2,6 +2,7 @@ import { test } from '@playwright/test';
 
 const PAGES = [
   { name: 'home', path: '/' },
+  { name: 'about', path: '/about/' },
   { name: 'not-found', path: '/no-such-page/' },
 ] as const;
 
@@ -29,6 +30,33 @@ for (const size of SIZES) {
           await page.goto(path, { waitUntil: 'networkidle' });
           await page.evaluate(async () => {
             await document.fonts.ready;
+          });
+          // Lazy images far below the first screen can still be loading when the full-page shot is taken.
+          await page.evaluate(async () => {
+            const images = [...document.images];
+            for (const image of images) image.loading = 'eager';
+            await Promise.all(
+              images.map(
+                (image) =>
+                  new Promise<void>((resolve) => {
+                    if (image.complete) resolve();
+                    image.addEventListener(
+                      'load',
+                      () => {
+                        resolve();
+                      },
+                      { once: true },
+                    );
+                    image.addEventListener(
+                      'error',
+                      () => {
+                        resolve();
+                      },
+                      { once: true },
+                    );
+                  }),
+              ),
+            );
           });
           await page.screenshot({
             path: `tests/baseline/rebuilt/${name}-${size.name}-${scheme}.jpg`,

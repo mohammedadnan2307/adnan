@@ -169,6 +169,12 @@ const titleId = `tile-${variant}-title`;
     justify-items: center;
   }
 
+  /* Full row width, so a lazy image that hasn't loaded yet still reserves its height (WebKit
+     otherwise lays it out 0 wide, and the page jumps when it loads). */
+  .tile-holder :global(picture) {
+    justify-self: stretch;
+  }
+
   /* Block, so the auto margins centre it: the <picture> around it is as wide as the row. */
   .tile-holder :global(img) {
     display: block;

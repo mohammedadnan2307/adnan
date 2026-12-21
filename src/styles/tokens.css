@@ -44,6 +44,13 @@
   --tile-hover-glow: rgb(10 207 131 / 62%);
   --tile-hover-glow-clear: rgb(10 207 131 / 0%);
 
+  /* Music player */
+  --color-player-bg: light-dark(#fff, #2c2b27);
+  --color-player-icon: light-dark(#8a818c, #b8b2a8);
+  --color-player-accent: light-dark(#c2255c, #fe8daa);
+  --color-player-info: light-dark(rgb(255 255 255 / 50%), rgb(44 43 39 / 70%));
+  --shadow-player: 0 20px 20px light-dark(rgb(252 169 169 / 60%), rgb(0 0 0 / 50%));
+
   /* Type */
   --font-display: var(--font-cinzel);
   --font-serif: var(--font-merriweather);

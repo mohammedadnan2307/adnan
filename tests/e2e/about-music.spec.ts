@@ -22,6 +22,10 @@ test('the player starts on Oru Naalaikkul, with the three buttons', async ({ pag
   await expect(page.getByRole('region', { name: 'Favorite Songs' })).toBeVisible();
   await expect(title(page)).toHaveText('Oru Naalaikkul');
   await expect(audio(page)).toHaveAttribute('preload', 'none');
+  // No song URL in the markup, so no engine can fetch a song early: the script sets it.
+  const html = await (await page.request.get('/about/')).text();
+  expect(html).toMatch(/<audio [^>]*data-audio/);
+  expect(html).not.toMatch(/<audio [^>]*src=/);
   for (const name of ['Previous song', 'Play or pause', 'Next song']) {
     const box = await page.getByRole('button', { name }).boundingBox();
     expect(box && box.width >= 44 && box.height >= 44).toBe(true);

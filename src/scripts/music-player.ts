@@ -42,8 +42,19 @@ function setUpPlayer(player: HTMLElement): void {
     playButton.setAttribute('aria-pressed', String(playing));
   };
   const fail = (): void => {
+    // Firefox with no sound output fails mid-play but keeps the clock running, which would
+    // end the song and move on to the next one, again and again. Stop it here.
+    if (!audio.paused) audio.pause();
     setPlaying(false);
     status.textContent = FAILED;
+  };
+  // The markup has no song URL, so no engine can fetch a song early (WebKit on Linux ignores
+  // preload="none"). The source is set only when the song may load: buffering or a play.
+  const setSource = (): boolean => {
+    const song = playlist[index];
+    if (audio.hasAttribute('src') || !song) return false;
+    audio.src = song.url;
+    return true;
   };
   const describe = (song: PlayerSong): void => {
     if (!('mediaSession' in navigator)) return;
@@ -67,6 +78,7 @@ function setUpPlayer(player: HTMLElement): void {
   };
   const play = (): void => {
     status.textContent = '';
+    setSource();
     // After a network error, a tap tries the song again.
     if (audio.error) audio.load();
     // A song that fails while loading reports through the audio element's error event. If it
@@ -144,6 +156,8 @@ function setUpPlayer(player: HTMLElement): void {
   const buffer = (): void => {
     if (audio.preload === 'auto') return;
     audio.preload = 'auto';
+    // Setting the source starts the load by itself.
+    if (setSource()) return;
     if (audio.readyState === HTMLMediaElement.HAVE_NOTHING) audio.load();
   };
   onIntent(player, buffer);

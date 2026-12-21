@@ -100,10 +100,8 @@ test('the photo comes back when the clip ends', async ({ page }) => {
   await avatar(page).focus();
   await page.keyboard.press('Enter');
   await expect(avatar(page)).toHaveClass(/is-playing/);
-  await video(page).evaluate((element: HTMLVideoElement) => {
-    element.currentTime = element.duration - 0.1;
-  });
-  await expect(avatar(page)).not.toHaveClass(/is-playing/, { timeout: 3000 });
+  // The clip (about 4.5 s) plays to its natural end, with no seek.
+  await expect(avatar(page)).not.toHaveClass(/is-playing/, { timeout: 8000 });
 });
 
 test('a click shows the first frame within 150 ms once the clip is in memory', async ({
@@ -222,10 +220,8 @@ test.describe('playing again', () => {
     await avatar(page).focus();
     await page.keyboard.press('Enter');
     await expect(avatar(page)).toHaveClass(/is-playing/);
-    await video(page).evaluate((element: HTMLVideoElement) => {
-      element.currentTime = element.duration - 0.1;
-    });
-    await expect(avatar(page)).not.toHaveClass(/is-playing/, { timeout: 3000 });
+    // Plays to its natural end: see "the photo comes back when the clip ends".
+    await expect(avatar(page)).not.toHaveClass(/is-playing/, { timeout: 8000 });
     await page.keyboard.press('Enter');
     await expect(avatar(page)).toHaveClass(/is-playing/);
     await expect.poll(() => time(page)).toBeGreaterThan(0.5);

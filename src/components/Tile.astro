@@ -228,6 +228,9 @@ const titleId = `tile-${variant}-title`;
         animation: tile-in linear both;
         animation-timeline: view();
         animation-range: entry 0% cover 25%;
+
+        /* Firefox's scroll anchoring compensates for the 3rem slide and jumps the page under the pointer. */
+        overflow-anchor: none;
       }
     }
   }

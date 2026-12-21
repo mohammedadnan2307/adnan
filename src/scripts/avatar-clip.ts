@@ -20,6 +20,8 @@ function setUpAvatarClip(button: HTMLButtonElement, video: HTMLVideoElement): vo
   let request = 0;
   /** The `seeked` listener of the restart still waiting for its seek, if any. */
   let pendingStart: (() => void) | undefined;
+  /** The request whose playback has really started (its `playing` came), or -1. */
+  let playingRequest = -1;
 
   const dropPendingStart = (): void => {
     if (pendingStart) video.removeEventListener('seeked', pendingStart);
@@ -63,9 +65,23 @@ function setUpAvatarClip(button: HTMLButtonElement, video: HTMLVideoElement): vo
   }
 
   video.addEventListener('playing', () => {
+    playingRequest = request;
     button.classList.add('is-playing');
   });
-  video.addEventListener('ended', stop);
+  /** The clip played to its end: back to the photo, once per playback. */
+  const finish = (): void => {
+    if (playingRequest !== request) return;
+    playingRequest = -1;
+    stop();
+  };
+  video.addEventListener('ended', finish);
+  // Linux WebKit sometimes reaches the end without firing `ended`, so reaching the end while
+  // playing counts too. A restart pauses and seeks to 0 first, so an old end position can't
+  // finish the new playback, and `playingRequest` waits for the new playback's `playing`.
+  video.addEventListener('timeupdate', () => {
+    if (video.paused || video.seeking || !Number.isFinite(video.duration)) return;
+    if (video.currentTime >= video.duration - 0.05) finish();
+  });
 
   loadWhenNeeded(button, () => {
     void download();

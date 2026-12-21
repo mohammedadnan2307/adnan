@@ -44,7 +44,8 @@ if (!first) throw new Error('DEFAULT_SONG_INDEX is outside the song list');
       data-progress
     />
   </div>
-  <audio preload="none" src={first.url} data-audio></audio>
+  {/* No src here: music-player.ts sets it from the playlist when the song may load (spec 5.1). */}
+  <audio preload="none" data-audio></audio>
   <div class="cover">
     <img
       src={first.cover}

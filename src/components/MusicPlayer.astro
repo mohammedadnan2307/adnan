@@ -46,7 +46,15 @@ if (!first) throw new Error('DEFAULT_SONG_INDEX is outside the song list');
   </div>
   <audio preload="none" src={first.url} data-audio></audio>
   <div class="cover">
-    <img src={first.cover} alt="" width="110" height="110" decoding="async" data-cover />
+    <img
+      src={first.cover}
+      alt=""
+      width="110"
+      height="110"
+      loading="lazy"
+      decoding="async"
+      data-cover
+    />
   </div>
   <div class="controls">
     <button type="button" class="control" aria-label="Previous song" data-previous>
@@ -209,8 +217,9 @@ if (!first) throw new Error('DEFAULT_SONG_INDEX is outside the song list');
     white-space: nowrap;
   }
 
+  /* Stay rendered (so screen readers register the live region) but take no space. */
   .status:empty {
-    display: none;
+    position: absolute;
   }
 
   @media (prefers-reduced-motion: reduce) {

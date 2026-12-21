@@ -30,10 +30,26 @@
   --tile-encrypt-base: light-dark(#ffeaee, #3b272c);
   --tile-encrypt-glow: light-dark(#dacdff, #3d3369);
   --tile-encrypt-glow-clear: light-dark(rgb(218 205 255 / 0%), rgb(61 51 105 / 0%));
+  --tile-dance-base: light-dark(#dacdff, #2f2a4a);
+  --tile-dance-glow: light-dark(#48bfb5, #1d5c55);
+  --tile-dance-glow-clear: rgb(10 185 149 / 0%);
+  --tile-movie-base: light-dark(#ffdac1, #3b2a22);
+  --tile-movie-glow-warm: light-dark(#ff928a, #6b2f2f);
+  --tile-movie-glow-cool: light-dark(#a387ca, #3d3369);
+  --tile-movie-glow-clear: rgb(72 52 212 / 0%);
+  --tile-music-top: light-dark(#fcdddd, #3b272c);
+  --tile-music-bottom: light-dark(#f7f7f7, #201f1c);
   --tile-hover-bg: #191919;
   --tile-hover-text: #fff;
   --tile-hover-glow: rgb(10 207 131 / 62%);
   --tile-hover-glow-clear: rgb(10 207 131 / 0%);
+
+  /* Music player */
+  --color-player-bg: light-dark(#fff, #2c2b27);
+  --color-player-icon: light-dark(#8a818c, #b8b2a8);
+  --color-player-accent: light-dark(#c2255c, #fe8daa);
+  --color-player-info: light-dark(rgb(255 255 255 / 50%), rgb(44 43 39 / 70%));
+  --shadow-player: 0 20px 20px light-dark(rgb(252 169 169 / 60%), rgb(0 0 0 / 50%));
 
   /* Type */
   --font-display: var(--font-cinzel);

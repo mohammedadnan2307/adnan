@@ -2,36 +2,69 @@
 import type { ImageMetadata } from 'astro';
 import { Picture } from 'astro:assets';
 
-import type { Project } from '../data/projects';
-
 interface Props {
-  project: Project;
-  /** The first tile's image is the page's main image: load it straight away. */
+  title: string;
+  /** Picks the tile's colours: the class tile-<variant>. */
+  variant: string;
+  /** A link tile is one big link. Without href, the tile is a section holding its slot. */
+  href?: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  /** h2 on Home; h3 under About's "Interests" heading. */
+  headingLevel?: 2 | 3;
+  /** The page's main image: load it straight away. */
   priority?: boolean;
+  /** A round image, like Chess. */
+  roundImage?: boolean;
+  /** Turns dark on hover, like today's tiles. On by default for link tiles. */
+  darkOnHover?: boolean;
 }
 
-const { project, priority = false } = Astro.props;
-const images = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*.{jpg,png}', {
-  eager: true,
-});
-const image = images[`../assets/projects/${project.imageFile}`]?.default;
-if (!image) throw new Error(`Missing tile image: src/assets/projects/${project.imageFile}`);
+const {
+  title,
+  variant,
+  href,
+  image,
+  imageAlt = '',
+  headingLevel = 2,
+  priority = false,
+  roundImage = false,
+  darkOnHover = href !== undefined,
+} = Astro.props;
+const Tag = href === undefined ? 'section' : 'a';
+const Heading = headingLevel === 3 ? 'h3' : 'h2';
+const titleId = `tile-${variant}-title`;
 ---
 
-<a class:list={['tile', `tile-${project.slug}`]} href={project.href}>
-  <h2 class="tile-title">{project.tileTitle}</h2>
-  <div class="tile-holder">
-    <Picture
-      src={image}
-      alt={project.imageAlt}
-      formats={['avif', 'webp']}
-      widths={[320, 580, 1160]}
-      sizes="(width < 640px) 100vw, 580px"
-      loading={priority ? 'eager' : 'lazy'}
-      fetchpriority={priority ? 'high' : 'auto'}
-    />
-  </div>
-</a>
+<Tag
+  class:list={[
+    'tile',
+    `tile-${variant}`,
+    { 'tile-link': href !== undefined, 'tile-dark-hover': darkOnHover },
+  ]}
+  href={href}
+  aria-labelledby={href === undefined ? titleId : undefined}
+>
+  <Heading class="tile-title" id={titleId}>
+    {title}
+  </Heading>
+  {image ? (
+    <div class="tile-holder">
+      <Picture
+        src={image}
+        alt={imageAlt}
+        formats={['avif', 'webp']}
+        widths={[320, 580, 1160]}
+        sizes="(width < 640px) 100vw, 580px"
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : 'auto'}
+        class:list={{ 'tile-image-round': roundImage }}
+      />
+    </div>
+  ) : (
+    <slot />
+  )}
+</Tag>
 
 <style>
   .tile {
@@ -66,7 +99,9 @@ if (!image) throw new Error(`Missing tile image: src/assets/projects/${project.i
     transition: opacity 0.4s ease-in-out;
   }
 
-  .tile-polynomial-solver {
+  /* Code shares the Polynomial Solver's colours, and Chess the Encrypt-Decrypt ones, as today. */
+  .tile-polynomial-solver,
+  .tile-code {
     background:
       linear-gradient(
         338.83deg,
@@ -76,7 +111,8 @@ if (!image) throw new Error(`Missing tile image: src/assets/projects/${project.i
       var(--tile-polynomial-base);
   }
 
-  .tile-encrypt-decrypt {
+  .tile-encrypt-decrypt,
+  .tile-chess {
     background:
       linear-gradient(
         6.03deg,
@@ -84,6 +120,35 @@ if (!image) throw new Error(`Missing tile image: src/assets/projects/${project.i
         var(--tile-encrypt-glow-clear) 46.89%
       ),
       var(--tile-encrypt-base);
+  }
+
+  .tile-dance {
+    background:
+      linear-gradient(314.25deg, var(--tile-dance-glow) 1.09%, var(--tile-dance-glow-clear) 43.26%),
+      var(--tile-dance-base);
+  }
+
+  .tile-movie {
+    background:
+      linear-gradient(
+        120deg,
+        var(--tile-movie-glow-warm) 0%,
+        var(--tile-movie-glow-cool) 40%,
+        var(--tile-movie-glow-clear) 70%
+      ),
+      var(--tile-movie-base);
+  }
+
+  .tile-music {
+    background: linear-gradient(0deg, var(--tile-music-bottom) 23.8%, var(--tile-music-top) 92%);
+  }
+
+  .tile-holder :global(img.tile-image-round) {
+    border-radius: 50%;
+  }
+
+  section.tile {
+    padding-block-end: var(--space-6);
   }
 
   .tile-title {
@@ -95,9 +160,19 @@ if (!image) throw new Error(`Missing tile image: src/assets/projects/${project.i
     text-align: end;
   }
 
+  .tile-music .tile-title {
+    text-align: center;
+  }
+
   .tile-holder {
     display: grid;
     justify-items: center;
+  }
+
+  /* Full row width, so a lazy image that hasn't loaded yet still reserves its height (WebKit
+     otherwise lays it out 0 wide, and the page jumps when it loads). */
+  .tile-holder :global(picture) {
+    justify-self: stretch;
   }
 
   /* Block, so the auto margins centre it: the <picture> around it is as wide as the row. */
@@ -113,12 +188,15 @@ if (!image) throw new Error(`Missing tile image: src/assets/projects/${project.i
 
   @media (hover: hover) and (pointer: fine) {
     .tile:hover {
-      color: var(--tile-hover-text);
       box-shadow: var(--shadow-tile-hover);
       transform: translateY(-10px);
     }
 
-    .tile:hover::before {
+    .tile-dark-hover:hover {
+      color: var(--tile-hover-text);
+    }
+
+    .tile-dark-hover:hover::before {
       opacity: 1;
     }
 
@@ -128,7 +206,7 @@ if (!image) throw new Error(`Missing tile image: src/assets/projects/${project.i
   }
 
   @media (hover: none) {
-    .tile:active {
+    .tile-link:active {
       scale: 0.98;
     }
   }
@@ -150,6 +228,9 @@ if (!image) throw new Error(`Missing tile image: src/assets/projects/${project.i
         animation: tile-in linear both;
         animation-timeline: view();
         animation-range: entry 0% cover 25%;
+
+        /* Firefox's scroll anchoring compensates for the 3rem slide and jumps the page under the pointer. */
+        overflow-anchor: none;
       }
     }
   }
@@ -159,6 +240,10 @@ if (!image) throw new Error(`Missing tile image: src/assets/projects/${project.i
     .tile::before,
     .tile-holder :global(img) {
       transition: none;
+    }
+
+    .tile:hover {
+      transform: none;
     }
   }
 

@@ -1,4 +1,7 @@
 {
   "extends": "astro/tsconfigs/strictest",
+  // '#letterboxd-fixture' is swapped for a stub in real builds by astro.config.ts; TypeScript
+  // checks against the real file, whose exports the stub copies.
+  "compilerOptions": { "paths": { "#letterboxd-fixture": ["./src/lib/letterboxd/fixture.ts"] } },
   "exclude": ["dist", "public"]
 }

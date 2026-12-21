@@ -1,0 +1,150 @@
+---
+import { type LocalImageProps, Image } from 'astro:assets';
+
+import type { ShownFilm } from '../lib/letterboxd/index';
+import Icon from './Icon.astro';
+
+interface Props {
+  films: readonly ShownFilm[];
+}
+
+const { films } = Astro.props;
+
+const altText = (film: ShownFilm): string =>
+  film.year === '' ? film.title : `${film.title} (${film.year})`;
+const imageProps = {
+  width: 200,
+  height: 300,
+  densities: [1, 2],
+  format: 'webp',
+  loading: 'lazy',
+} satisfies Pick<LocalImageProps, 'width' | 'height' | 'densities' | 'format' | 'loading'>;
+---
+
+<div class="watch-row" data-watch-row>
+  <button type="button" class="scroll-button" aria-label="Scroll back" data-scroll-back disabled>
+    <Icon name="chevron-left" />
+  </button>
+  <ul class="posters" data-posters>
+    {films.map((film): unknown => (
+      <li>
+        <a href={film.url}>
+          {/* Astro's Image types a remote address and a local image as two cases, so each gets its own tag. */}
+          {typeof film.poster === 'string' ? (
+            <Image src={film.poster} alt={altText(film)} {...imageProps} />
+          ) : (
+            <Image src={film.poster} alt={altText(film)} {...imageProps} />
+          )}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <button
+    type="button"
+    class="scroll-button"
+    aria-label="Scroll forward"
+    data-scroll-forward
+    disabled
+  >
+    <Icon name="chevron-right" />
+  </button>
+</div>
+
+<script>
+  import '../scripts/watch-row';
+</script>
+
+<style>
+  .watch-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .posters {
+    display: flex;
+    flex: 1;
+    gap: 10px;
+    overflow-x: auto;
+    margin: 0;
+
+    /* Room above and below for a poster grown on hover (1.5 × 300px). */
+    padding: 4.75rem var(--space-2);
+    scroll-padding-inline: var(--space-2);
+    list-style: none;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .posters li {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+
+  .posters a {
+    display: block;
+    overflow: hidden;
+    width: 200px;
+    height: 300px;
+    border-radius: var(--radius-lg);
+  }
+
+  .posters :global(img) {
+    display: block;
+    width: 200px;
+    height: 300px;
+    object-fit: cover;
+  }
+
+  /* Phones swipe; computers get arrows, but only when the row overflows. */
+  .scroll-button {
+    display: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .watch-row[data-overflowing] .scroll-button {
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      width: var(--touch-target);
+      height: var(--touch-target);
+      border: 0;
+      border-radius: 50%;
+      background: var(--color-surface);
+      color: var(--color-text);
+      cursor: pointer;
+    }
+
+    .watch-row[data-overflowing] .scroll-button:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+  }
+
+  /* Today's hover: the poster grows, the ones after it make room, the others fade. */
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .posters li {
+      transform-origin: center left;
+      transition:
+        transform 1s,
+        opacity 1s;
+    }
+
+    .posters li:hover {
+      z-index: 1;
+      transform: scale(1.5);
+    }
+
+    .posters li:hover ~ li {
+      transform: translateX(100px);
+    }
+
+    .posters:has(li:hover) li {
+      opacity: 0.3;
+    }
+
+    .posters:has(li:hover) li:hover {
+      opacity: 1;
+    }
+  }
+</style>

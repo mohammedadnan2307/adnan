@@ -64,7 +64,17 @@ const PAIRS: readonly (readonly [foreground: string, background: string, minimum
   ['tile-text', 'tile-polynomial-glow', 4.5],
   ['tile-text', 'tile-encrypt-base', 4.5],
   ['tile-text', 'tile-encrypt-glow', 4.5],
+  ['tile-text', 'tile-dance-base', 4.5],
+  ['tile-text', 'tile-dance-glow', 4.5],
+  ['tile-text', 'tile-movie-base', 4.5],
+  ['tile-text', 'tile-movie-glow-warm', 4.5],
+  ['tile-text', 'tile-movie-glow-cool', 4.5],
+  ['tile-text', 'tile-music-top', 4.5],
+  ['tile-text', 'tile-music-bottom', 4.5],
   ['tile-hover-text', 'tile-hover-bg', 4.5],
+  ['color-text', 'color-player-bg', 4.5],
+  ['color-player-icon', 'color-player-bg', 3],
+  ['color-player-accent', 'color-player-bg', 3],
 ];
 
 describe.each(['light', 'dark'] as const)('%s theme', (scheme) => {

@@ -24,7 +24,7 @@ function firefoxLaunchOptions(): { env?: Record<string, string> } {
 }
 
 // Browser tests run against the built site in dist/, served by `astro preview`.
-// Run `npm run build` first; CI builds in its own step.
+// Run `npm run build:test` first; CI builds in its own step.
 // `--ignore-lock` keeps the server in the foreground: under an AI agent, Astro 7's
 // preview would otherwise detach into the background and exit at once.
 export default defineConfig({

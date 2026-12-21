@@ -1,0 +1,113 @@
+---
+import { Image } from 'astro:assets';
+
+import clipMp4 from '../assets/about/greeting.mp4?url';
+import clipWebm from '../assets/about/greeting.webm?url';
+import portrait from '../assets/about/portrait.png';
+import { CLIP_TYPES, type ClipSource } from '../lib/media/clip-source';
+
+// MP4 first: Safari and iPhones play it, and it's the smaller file. Others fall to WebM.
+const sources: ClipSource[] = [
+  { url: clipMp4, type: CLIP_TYPES.mp4 },
+  { url: clipWebm, type: CLIP_TYPES.webm },
+];
+---
+
+<button
+  type="button"
+  class="avatar"
+  aria-label="Play greeting"
+  data-avatar-clip
+  data-sources={JSON.stringify(sources)}
+>
+  <span class="frame">
+    <Image
+      src={portrait}
+      alt="Photo of Adnan"
+      widths={[290, 580]}
+      sizes="(width < 640px) 90vw, 580px"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <video muted playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+  </span>
+</button>
+
+<script>
+  import '../scripts/avatar-clip';
+</script>
+
+<style>
+  /* The button stays still, so the hover hit-box never moves; the frame inside lifts. */
+  .avatar {
+    display: block;
+    max-width: 36.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: none;
+    cursor: pointer;
+  }
+
+  .frame {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-image);
+    transition:
+      transform 0.4s ease-in-out,
+      box-shadow 0.4s ease-in-out;
+  }
+
+  .avatar :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: scale 0.3s ease;
+  }
+
+  /* The clip sits on the photo and shows only while it plays, so there's never a black frame. */
+  video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: scale 0.3s ease;
+  }
+
+  .avatar.is-playing video {
+    opacity: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .avatar:hover .frame {
+      box-shadow: var(--shadow-tile-hover);
+      transform: translateY(-10px);
+    }
+
+    .avatar:hover :global(img),
+    .avatar:hover video {
+      scale: 1.05;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frame,
+    .avatar :global(img),
+    video {
+      transition: none;
+    }
+
+    .avatar:hover .frame {
+      transform: none;
+    }
+
+    .avatar:hover :global(img),
+    .avatar:hover video {
+      scale: 1;
+    }
+  }
+</style>

@@ -22,7 +22,7 @@ test.beforeEach(async ({ page }) => {
   await stubChat(page);
 });
 
-for (const path of ['/', '/no-such-page/']) {
+for (const path of ['/', '/about/', '/no-such-page/']) {
   test(`${path}: nothing loads from other sites before the page has loaded`, async ({
     page,
     baseURL,
@@ -114,7 +114,7 @@ test('a pre-rendered page catches up with the chosen theme when it is shown', as
   await expect(page.getByRole('button', { name: 'Switch to light theme' })).toBeVisible();
 });
 
-for (const path of ['/', '/no-such-page/']) {
+for (const path of ['/', '/about/', '/no-such-page/']) {
   test(`${path} logs no errors and sets no cookies`, async ({ page, context, baseURL }) => {
     if (!baseURL) throw new Error('baseURL must be set in playwright.config.ts');
     const pageUrl = new URL(path, baseURL).href;
